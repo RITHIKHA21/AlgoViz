@@ -1,0 +1,18 @@
+# build output
+out/
+bin/
+*.class
+sources.txt
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini
