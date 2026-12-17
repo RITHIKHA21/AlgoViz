@@ -20,7 +20,7 @@ public class RoundedButton extends JButton {
     public enum Variant { PRIMARY, SECONDARY, GHOST }
 
     private final Variant variant;
-    private final Icons.Glyph glyph;
+    private Icons.Glyph glyph;
     private final Anim.Tween hover = new Anim.Tween(160, this::repaint);
     private boolean pressed;
 
@@ -45,6 +45,8 @@ public class RoundedButton extends JButton {
             @Override public void mouseReleased(MouseEvent e) { pressed = false; repaint(); }
         });
     }
+
+    public void setGlyph(Icons.Glyph g) { glyph = g; repaint(); }
 
     /** Tighter horizontal padding, for rows with many buttons. */
     public RoundedButton compact() {

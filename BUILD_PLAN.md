@@ -174,8 +174,8 @@ src/com/algoviz/
 - [x] 4.6 AVL rotations (stretch)
 
 ### Phase 5: Race mode
-- [ ] 5.1 Side-by-side sorting race (2 or 4 lanes, same input, finish order)
-- [ ] 5.2 Split-screen pathfinding comparison
+- [x] 5.1 Side-by-side sorting race (2 or 4 lanes, same input, finish order)
+- [x] 5.2 Split-screen pathfinding comparison
 
 ### Phase 6: Polish, testing, release
 - [ ] 6.1 About page, app icon, splash screen

@@ -2,6 +2,7 @@ package com.algoviz.ui.shell;
 
 import com.algoviz.ui.views.DataStructuresView;
 import com.algoviz.ui.views.HomeView;
+import com.algoviz.ui.views.RaceView;
 import com.algoviz.ui.views.PathfindingView;
 import com.algoviz.ui.views.SortingView;
 import com.algoviz.ui.components.EmptyState;
@@ -36,9 +37,7 @@ public class MainFrame extends JFrame {
         page("path", "Pathfinding", Glyph.GRID, "3", new PathfindingView());
         page("ds", "Data Structures", Glyph.TREE, "4", new DataStructuresView());
         sidebar.addSection("Compare");
-        page("race", "Race Mode", Glyph.RACE, "5",
-                comingSoon(Glyph.RACE, "Race Mode",
-                        "Run several algorithms on the same input side by side and see which one finishes first. Coming in Phase 5."));
+        page("race", "Race Mode", Glyph.RACE, "5", new RaceView());
         sidebar.addSection("Project");
         page("about", "About", Glyph.INFO, "6",
                 comingSoon(Glyph.INFO, "About AlgoViz",
