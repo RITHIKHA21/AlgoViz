@@ -136,10 +136,10 @@ src/com/algoviz/
 - [x] Bubble Sort end to end
 
 ### Phase 1: Design system and app shell 🎨 (UI first)
-- [ ] 1.1 `Theme` tokens + global `UIManager` defaults (dark everything, including tooltips and scrollbars)
-- [ ] 1.2 `Icons`: vector play, pause, step, reset, shuffle, and the nav icons
-- [ ] 1.3 Custom components: `RoundedButton`, `IconButton`, `Card`, `Chip`, `ModernSlider`
-- [ ] 1.4 `MainFrame` with `Sidebar` + `CardLayout` (replaces `JTabbedPane`)
+- [x] 1.1 `Theme` tokens + global `UIManager` defaults (dark everything, including tooltips and scrollbars)
+- [x] 1.2 `Icons`: vector play, pause, step, reset, shuffle, and the nav icons
+- [x] 1.3 Custom components: `RoundedButton`, `IconButton`, `Card`, `Chip`, `ModernSlider`
+- [x] 1.4 `MainFrame` with `Sidebar` + `CardLayout` (replaces `JTabbedPane`)
 - [ ] 1.5 `HomeView` dashboard with module cards and an animated hero
 - [ ] 1.6 `PlaybackBar` (shared transport + timeline scrubber) and keyboard shortcuts
 - [ ] 1.7 Move Sorting onto the new shell, and restyle `SortPanel` (gradient bars, rounded tops, glow on the active pair)

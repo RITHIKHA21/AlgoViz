@@ -1,6 +1,6 @@
 package com.algoviz;
 
-import com.algoviz.ui.MainFrame;
+import com.algoviz.ui.shell.MainFrame;
 import com.algoviz.ui.theme.Theme;
 
 import javax.swing.SwingUtilities;
