@@ -182,7 +182,7 @@ src/com/algoviz/
 - [x] 6.2 JUnit 5 tests (sorts, pathfinding equivalence)
 - [x] 6.3 `build.bat` → `AlgoViz.jar`, and `jpackage` → self-contained app folder (47 MB, own runtime)
 - [x] 6.4 README screenshots, UML diagram (Mermaid). GitHub Release v1.0: done on the website (attach dist/AlgoViz.jar)
-- [ ] 6.5 Viva prep sheet
+- [x] 6.5 Viva prep sheet (private, VIVA_PREP.md)
 
 ---
 
