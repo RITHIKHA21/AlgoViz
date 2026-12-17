@@ -179,7 +179,7 @@ src/com/algoviz/
 
 ### Phase 6: Polish, testing, release
 - [x] 6.1 About page, app icon, splash screen
-- [ ] 6.2 JUnit 5 tests (sorts, pathfinding equivalence)
+- [x] 6.2 JUnit 5 tests (sorts, pathfinding equivalence)
 - [ ] 6.3 `build.bat` → `AlgoViz.jar`, and `jpackage` → Windows installer
 - [ ] 6.4 README screenshots and GIF, UML diagram, GitHub Release v1.0
 - [ ] 6.5 Viva prep sheet
