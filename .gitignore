@@ -26,3 +26,6 @@ STEP_BY_STEP.md
 lib/
 out-test/
 tests.txt
+
+# release output (build.bat)
+dist/
