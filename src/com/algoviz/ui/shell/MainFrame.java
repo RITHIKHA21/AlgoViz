@@ -1,6 +1,7 @@
 package com.algoviz.ui.shell;
 
-import com.algoviz.ui.SortingTab;
+import com.algoviz.ui.views.HomeView;
+import com.algoviz.ui.views.SortingView;
 import com.algoviz.ui.components.EmptyState;
 import com.algoviz.ui.components.PageHeader;
 import com.algoviz.ui.theme.Icons;
@@ -28,11 +29,8 @@ public class MainFrame extends JFrame {
         content.setBackground(Theme.BG);
 
         sidebar.addSection("Explore");
-        page("home", "Home", Glyph.HOME, "1",
-                new EmptyState(Glyph.HOME, "Dashboard", "The home dashboard arrives in milestone 1.5."));
-        page("sorting", "Sorting", Glyph.BARS, "2",
-                withHeader("Sorting", "Watch eight classic sorts compare, swap and settle, one step at a time.",
-                        new SortingTab()));
+        page("home", "Home", Glyph.HOME, "1", new HomeView(id -> sidebar.select(id)));
+        page("sorting", "Sorting", Glyph.BARS, "2", new SortingView());
         page("path", "Pathfinding", Glyph.GRID, "3",
                 comingSoon(Glyph.GRID, "Pathfinding",
                         "Draw walls, drag the start and goal, and watch BFS, Dijkstra and A* explore the grid. Coming in Phase 3."));
@@ -54,7 +52,7 @@ public class MainFrame extends JFrame {
         setContentPane(root);
         installNavShortcuts();
 
-        sidebar.select("sorting");
+        sidebar.select("home");
         setMinimumSize(new Dimension(1100, 700));
         setSize(1320, 820);
         setLocationRelativeTo(null);

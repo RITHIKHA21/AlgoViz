@@ -140,22 +140,22 @@ src/com/algoviz/
 - [x] 1.2 `Icons`: vector play, pause, step, reset, shuffle, and the nav icons
 - [x] 1.3 Custom components: `RoundedButton`, `IconButton`, `Card`, `Chip`, `ModernSlider`
 - [x] 1.4 `MainFrame` with `Sidebar` + `CardLayout` (replaces `JTabbedPane`)
-- [ ] 1.5 `HomeView` dashboard with module cards and an animated hero
-- [ ] 1.6 `PlaybackBar` (shared transport + timeline scrubber) and keyboard shortcuts
-- [ ] 1.7 Move Sorting onto the new shell, and restyle `SortPanel` (gradient bars, rounded tops, glow on the active pair)
+- [x] 1.5 `HomeView` dashboard with module cards and an animated hero
+- [x] 1.6 `PlaybackBar` (shared transport + timeline scrubber) and keyboard shortcuts
+- [x] 1.7 Move Sorting onto the new shell, and restyle `SortPanel` (gradient bars, rounded tops, glow on the active pair)
 
 ### Phase 2: Sorting, complete
-- [ ] 2.1 Insertion Sort *(you write it)*
-- [ ] 2.2 Selection Sort
-- [ ] 2.3 Merge Sort (uses `SET`)
-- [ ] 2.4 Quick Sort + `PIVOT` step type
-- [ ] 2.5 Heap Sort
-- [ ] 2.6 Shell Sort
-- [ ] 2.7 Size slider, input presets, custom input
-- [ ] 2.8 Live counters + legend
-- [ ] 2.9 `InfoPanel`: pseudocode line highlighting + complexity card
-- [ ] 2.10 Narration line, and the eased swap animation + completion sweep
-- [ ] 2.11 Sound toggle (stretch)
+- [x] 2.1 Insertion Sort *(you write it)*
+- [x] 2.2 Selection Sort
+- [x] 2.3 Merge Sort (uses `SET`)
+- [x] 2.4 Quick Sort + `PIVOT` step type
+- [x] 2.5 Heap Sort
+- [x] 2.6 Shell Sort + Radix Sort (LSD, non-comparison)
+- [x] 2.7 Size slider, input presets, custom input
+- [x] 2.8 Live counters + legend
+- [x] 2.9 `InfoPanel`: pseudocode line highlighting + complexity card
+- [x] 2.10 Narration line, and the eased swap animation + completion sweep
+- [x] 2.11 Sound toggle (stretch)
 
 ### Phase 3: Pathfinding ⭐
 - [ ] 3.1 `Grid` model + `GridPanel` editor (walls, drag start/end, weights)
