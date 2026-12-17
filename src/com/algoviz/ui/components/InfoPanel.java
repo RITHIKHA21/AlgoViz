@@ -27,8 +27,17 @@ public class InfoPanel extends JPanel {
         setLayout(new BorderLayout(0, 12));
         setPreferredSize(new Dimension(width, 0));
 
-        JPanel stats = new JPanel(new GridLayout(1, statNames.length, 10, 0));
-        stats.setOpaque(false);
+        JPanel stats = new Card(new GridLayout(1, statNames.length, 0, 0)) {
+            @Override protected void paintChildren(Graphics g) {     // hairlines between readouts
+                super.paintChildren(g);
+                g.setColor(Theme.BORDER);
+                for (int i = 1; i < getComponentCount(); i++) {
+                    int x = getComponent(i).getX();
+                    g.fillRect(x, 12, 1, getHeight() - 24);
+                }
+            }
+        };
+        stats.setBorder(BorderFactory.createEmptyBorder(0, 2, 0, 2));
         tiles = new StatTile[statNames.length];
         for (int i = 0; i < statNames.length; i++) {
             tiles[i] = new StatTile(statNames[i], statColors[i]);
@@ -79,7 +88,7 @@ public class InfoPanel extends JPanel {
         revalidate();
     }
 
-    public void setCodeTitle(String t) { codeTitle.setText(t.toUpperCase()); }
+    public void setCodeTitle(String t) { codeTitle.setText(t); }
 
     public void setCode(String[] lines) { code.setCode(lines); }
 
@@ -94,9 +103,9 @@ public class InfoPanel extends JPanel {
     private static JComponent fact(AlgoInfo.Fact f) {
         JPanel p = new JPanel(new BorderLayout(0, 2));
         p.setOpaque(false);
-        JLabel l = new JLabel(f.label().toUpperCase());
-        l.setFont(Theme.uiBold(10f));
-        l.setForeground(Theme.TEXT_FAINT);
+        JLabel l = new JLabel(f.label());
+        l.setFont(Theme.ui(11.5f));
+        l.setForeground(Theme.TEXT_MUTED);
         JLabel v = new JLabel(f.value());
         v.setFont(Theme.mono(13f));
         v.setForeground(Theme.TEXT);

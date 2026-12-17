@@ -24,7 +24,7 @@ public class AboutView extends JPanel {
         JPanel col = new JPanel();
         col.setOpaque(false);
         col.setLayout(new BoxLayout(col, BoxLayout.Y_AXIS));
-        col.setBorder(BorderFactory.createEmptyBorder(0, 32, 28, 32));
+        col.setBorder(BorderFactory.createEmptyBorder(10, 32, 28, 32));
 
         col.add(section("How it works"));
         col.add(new Pipeline());
@@ -95,9 +95,7 @@ public class AboutView extends JPanel {
     private static Card listCard(String title, Color accent, String[][] rows) {
         Card card = new Card(new BorderLayout(0, 10));
         card.setBorder(BorderFactory.createEmptyBorder(16, 18, 16, 18));
-        JLabel head = Card.eyebrow(title);
-        head.setForeground(accent);
-        card.add(head, BorderLayout.NORTH);
+        card.add(Card.eyebrow(title), BorderLayout.NORTH);
         JPanel list = new JPanel(new GridBagLayout());
         list.setOpaque(false);
         GridBagConstraints g = new GridBagConstraints();
@@ -107,7 +105,7 @@ public class AboutView extends JPanel {
             g.gridy = i;
             g.gridx = 0; g.weightx = 0; g.fill = GridBagConstraints.NONE;
             JLabel k = new JLabel(rows[i][0]);
-            k.setFont(Theme.mono(12.5f).deriveFont(Font.BOLD));
+            k.setFont(Theme.uiBold(13f));
             k.setForeground(Theme.TEXT);
             list.add(k, g);
             g.gridx = 1; g.weightx = 1; g.fill = GridBagConstraints.HORIZONTAL;
@@ -123,9 +121,7 @@ public class AboutView extends JPanel {
     private static Card creditsCard() {
         Card card = new Card(new BorderLayout(0, 10));
         card.setBorder(BorderFactory.createEmptyBorder(16, 18, 16, 18));
-        JLabel head = Card.eyebrow("Credits");
-        head.setForeground(Theme.ACCENT);
-        card.add(head, BorderLayout.NORTH);
+        card.add(Card.eyebrow("Credits"), BorderLayout.NORTH);
 
         JPanel body = new JPanel();
         body.setOpaque(false);
@@ -177,8 +173,6 @@ public class AboutView extends JPanel {
                 g2.fill(new RoundRectangle2D.Double(x, 0, w, h, 16, 16));
                 g2.setColor(Theme.BORDER);
                 g2.draw(new RoundRectangle2D.Double(x + .5, .5, w - 1, h - 1, 16, 16));
-                g2.setColor(c);
-                g2.fill(new RoundRectangle2D.Double(x, 14, 3, 30, 3, 3));
 
                 g2.setColor(Theme.alpha(c, 40));
                 g2.fillOval(x + 16, 14, 30, 30);

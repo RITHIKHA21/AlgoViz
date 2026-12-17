@@ -249,10 +249,6 @@ public class DsPanel extends JComponent implements StepView {
 
     private void paintCircle(Graphics2D g2, Point2D p, double r, int value, Tone tone) {
         Color ring = tone == null ? Theme.hex(0x4A5570) : toneColor(tone);
-        if (tone != null) {
-            g2.setColor(Theme.alpha(ring, 55));
-            g2.fill(new Ellipse2D.Double(p.getX() - r - 6, p.getY() - r - 6, 2 * r + 12, 2 * r + 12));
-        }
         g2.setColor(tone == null ? Theme.SURFACE_HI2 : Theme.mix(Theme.SURFACE_HI2, ring, 0.28f));
         g2.fill(new Ellipse2D.Double(p.getX() - r, p.getY() - r, 2 * r, 2 * r));
         g2.setColor(ring);
@@ -266,9 +262,9 @@ public class DsPanel extends JComponent implements StepView {
         if (arr == null || arr.length == 0) return;
         double bw = Math.min(40, (getWidth() - 2.0 * PAD) / arr.length - 4), bh = 34;
         double total = arr.length * (bw + 4) - 4, x0 = (getWidth() - total) / 2, y = getHeight() - 66;
-        g2.setFont(Theme.uiBold(10f));
-        g2.setColor(Theme.TEXT_FAINT);
-        g2.drawString("ARRAY", (float) x0, (float) (y - 8));
+        g2.setFont(Theme.ui(11.5f));
+        g2.setColor(Theme.TEXT_MUTED);
+        g2.drawString("Array", (float) x0, (float) (y - 8));
         for (int i = 0; i < arr.length; i++) {
             double x = x0 + i * (bw + 4);
             Tone t = marks.get(snap.nodes().get(i).id());
@@ -399,10 +395,6 @@ public class DsPanel extends JComponent implements StepView {
     private void paintBox(Graphics2D g2, double cx, double cy, double w, double h, int value, Tone tone, double ptrW) {
         Color ring = tone == null ? Theme.hex(0x4A5570) : toneColor(tone);
         RoundRectangle2D r = new RoundRectangle2D.Double(cx - w / 2, cy - h / 2, w, h, 12, 12);
-        if (tone != null) {
-            g2.setColor(Theme.alpha(ring, 50));
-            g2.fill(new RoundRectangle2D.Double(cx - w / 2 - 5, cy - h / 2 - 5, w + 10, h + 10, 16, 16));
-        }
         g2.setColor(tone == null ? Theme.SURFACE_HI2 : Theme.mix(Theme.SURFACE_HI2, ring, 0.25f));
         g2.fill(r);
         g2.setColor(ring);

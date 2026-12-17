@@ -14,11 +14,12 @@ import java.awt.event.HierarchyEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.geom.Ellipse2D;
+import java.awt.geom.Path2D;
 import java.awt.geom.RoundRectangle2D;
 import java.util.Random;
 import java.util.function.Consumer;
 
-/** Landing dashboard: animated hero, a stats strip and one card per module. */
+/** Landing page: animated hero, an index of the four modules, and the keyboard shortcuts. */
 public class HomeView extends JPanel {
     private final Consumer<String> navigate;
 
@@ -33,28 +34,36 @@ public class HomeView extends JPanel {
         page.setBorder(BorderFactory.createEmptyBorder(28, 32, 32, 32));
 
         page.add(left(new Hero()));
-        page.add(Box.createVerticalStrut(18));
-        page.add(left(statsStrip()));
-        page.add(Box.createVerticalStrut(26));
+        page.add(Box.createVerticalStrut(30));
         page.add(left(sectionTitle("Explore the lab")));
         page.add(Box.createVerticalStrut(12));
 
-        JPanel grid = new JPanel(new GridLayout(2, 2, 16, 16));
-        grid.setOpaque(false);
-        grid.add(new ModuleCard(Glyph.BARS, Theme.ACCENT, "Sorting",
-                "Bubble, insertion, selection, merge, quick, heap, shell and radix sort, with live pseudocode and counters.",
-                "8 algorithms", "sorting"));
-        grid.add(new ModuleCard(Glyph.GRID, Theme.SKY, "Pathfinding",
-                "Draw walls and weights, generate mazes, and watch BFS, DFS, Dijkstra, A* and Greedy explore the grid.",
-                "5 algorithms · 4 mazes", "path"));
-        grid.add(new ModuleCard(Glyph.TREE, Theme.VIOLET, "Data Structures",
-                "Insert, delete and search in a BST, AVL tree, min-heap, linked list, stack and queue, step by step.",
-                "6 structures", "ds"));
-        grid.add(new ModuleCard(Glyph.RACE, Theme.AMBER, "Race Mode",
-                "Run four sorts on the same input, or two pathfinders on the same maze, and see who finishes first.",
-                "Side by side", "race"));
-        grid.setPreferredSize(new Dimension(900, 380));
-        page.add(left(grid));
+        // one index of the modules, rows divided by hairlines, instead of a grid of identical cards
+        Card index = new Card(new GridLayout(4, 1, 0, 0)) {
+            @Override protected void paintChildren(Graphics g) {
+                super.paintChildren(g);
+                g.setColor(Theme.BORDER);
+                for (int i = 1; i < getComponentCount(); i++) {
+                    Component c = getComponent(i);
+                    g.fillRect(c.getX() + 16, c.getY(), c.getWidth() - 32, 1);
+                }
+            }
+        };
+        index.setBorder(BorderFactory.createEmptyBorder(6, 6, 6, 6));
+        index.add(new ModuleRow(Glyph.BARS, Theme.ACCENT, "Sorting",
+                "Bubble, insertion, selection, merge, quick, heap, shell and radix, with live pseudocode",
+                "8 algorithms", "2", "sorting"));
+        index.add(new ModuleRow(Glyph.GRID, Theme.SKY, "Pathfinding",
+                "Draw walls and weights, then watch BFS, DFS, Dijkstra, A* and Greedy explore",
+                "5 algorithms, 4 boards", "3", "path"));
+        index.add(new ModuleRow(Glyph.TREE, Theme.VIOLET, "Data Structures",
+                "Insert, delete and search in a BST, AVL tree, heap, linked list, stack and queue",
+                "6 structures", "4", "ds"));
+        index.add(new ModuleRow(Glyph.RACE, Theme.AMBER, "Race Mode",
+                "Four sorts on one input, or two pathfinders on one board: who finishes first?",
+                "side by side", "5", "race"));
+        index.setPreferredSize(new Dimension(900, 4 * 76 + 12));
+        page.add(left(index));
         page.add(Box.createVerticalStrut(22));
         page.add(left(shortcuts()));
 
@@ -72,31 +81,6 @@ public class HomeView extends JPanel {
         l.setFont(Theme.display(19f));
         l.setForeground(Theme.TEXT);
         return l;
-    }
-
-    private JComponent statsStrip() {
-        JPanel p = new JPanel(new GridLayout(1, 4, 16, 0));
-        p.setOpaque(false);
-        p.add(stat("13", "algorithms animated", Theme.ACCENT));
-        p.add(stat("6", "data structures", Theme.VIOLET));
-        p.add(stat("3", "ways to move: play, step, scrub", Theme.AMBER));
-        p.add(stat("0", "external libraries", Theme.SKY));
-        p.setPreferredSize(new Dimension(900, 82));
-        return p;
-    }
-
-    private static JComponent stat(String big, String small, Color c) {
-        Card card = new Card(new BorderLayout(14, 0));
-        card.setBorder(BorderFactory.createEmptyBorder(14, 20, 14, 20));
-        JLabel b = new JLabel(big);
-        b.setFont(Theme.display(30f));
-        b.setForeground(c);
-        JLabel s = new JLabel(small);
-        s.setFont(Theme.ui(13f));
-        s.setForeground(Theme.TEXT_MUTED);
-        card.add(b, BorderLayout.WEST);
-        card.add(s, BorderLayout.CENTER);
-        return card;
     }
 
     private JComponent shortcuts() {
@@ -139,9 +123,6 @@ public class HomeView extends JPanel {
             setPreferredSize(new Dimension(900, 270));
             shuffle();
 
-            JLabel eyebrow = new JLabel("ALGORITHM LAB  ·  JAVA SWING");
-            eyebrow.setFont(Theme.uiBold(11.5f));
-            eyebrow.setForeground(Theme.ACCENT);
             JLabel title = new JLabel("<html>See algorithms<br>think, step by step.</html>");
             title.setFont(Theme.display(38f));
             title.setForeground(Theme.TEXT);
@@ -163,17 +144,21 @@ public class HomeView extends JPanel {
             JPanel text = new JPanel();
             text.setOpaque(false);
             text.setLayout(new BoxLayout(text, BoxLayout.Y_AXIS));
-            for (JComponent c : new JComponent[]{eyebrow, title, sub, buttons}) {
+            JLabel spec = new JLabel("13 algorithms  ·  6 data structures  ·  play, step, scrub  ·  pure Java, no libraries");
+            spec.setFont(Theme.ui(12.5f));
+            spec.setForeground(Theme.TEXT_FAINT);
+
+            for (JComponent c : new JComponent[]{title, sub, buttons, spec}) {
                 c.setAlignmentX(LEFT_ALIGNMENT);
                 c.setMaximumSize(new Dimension(Integer.MAX_VALUE, c.getPreferredSize().height));   // never clip
             }
-            text.add(eyebrow);
-            text.add(Box.createVerticalStrut(10));
             text.add(title);
             text.add(Box.createVerticalStrut(10));
             text.add(sub);
             text.add(Box.createVerticalStrut(20));
             text.add(buttons);
+            text.add(Box.createVerticalStrut(18));
+            text.add(spec);
 
             GridBagConstraints g = new GridBagConstraints();
             g.anchor = GridBagConstraints.WEST;
@@ -226,11 +211,6 @@ public class HomeView extends JPanel {
             g2.setColor(Theme.alpha(Theme.TEXT_FAINT, 40));
             for (int y = 18; y < h; y += 22) for (int x = 18; x < w; x += 22) g2.fill(new Ellipse2D.Double(x, y, 2, 2));
 
-            // soft teal glow in the corner
-            g2.setPaint(new RadialGradientPaint(new Point(w - 160, 40), 320f, new float[]{0f, 1f},
-                    new Color[]{Theme.alpha(Theme.ACCENT, 46), Theme.alpha(Theme.ACCENT, 0)}));
-            g2.fillRect(0, 0, w, h);
-
             // animated bars on the right ~45%
             int areaX = (int) (w * 0.53), areaW = w - areaX - 40, base = h - 34, top = 40;
             double slot = (double) areaW / bars.length;
@@ -246,73 +226,85 @@ public class HomeView extends JPanel {
                 g2.fill(new RoundRectangle2D.Double(x, base - bh, slot * 0.72, bh, 6, 6));
             }
             g2.setClip(null);
-            g2.setColor(Theme.alpha(Theme.ACCENT, 50));
+            g2.setColor(Theme.BORDER);
             g2.draw(shape);
             g2.dispose();
         }
     }
 
-    /** Clickable module card with a lift-on-hover border. */
-    private final class ModuleCard extends JPanel {
+    /** One clickable row of the module index: glyph, name, description, a count, the shortcut, a chevron. */
+    private final class ModuleRow extends JPanel {
         private final Color tone;
+        private final String key;
         private final Anim.Tween hover = new Anim.Tween(160, this::repaint);
 
-        ModuleCard(Glyph glyph, Color tone, String title, String desc, String meta, String target) {
-            super(new BorderLayout(0, 12));
+        ModuleRow(Glyph glyph, Color tone, String title, String desc, String meta, String key, String target) {
+            super(new BorderLayout(16, 0));
             this.tone = tone;
+            this.key = key;
             setOpaque(false);
-            setBorder(BorderFactory.createEmptyBorder(22, 22, 20, 22));
+            setBorder(BorderFactory.createEmptyBorder(0, 18, 0, 118));      // right side is painted: count, key, chevron
             setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+            setToolTipText(meta);
 
-            JComponent badge = new JComponent() {
-                @Override public Dimension getPreferredSize() { return new Dimension(46, 46); }
+            JComponent icon = new JComponent() {
+                @Override public Dimension getPreferredSize() { return new Dimension(26, 26); }
                 @Override protected void paintComponent(Graphics g) {
                     Graphics2D g2 = Theme.smooth(g.create());
-                    g2.setColor(Theme.alpha(tone, 36));
-                    g2.fill(new RoundRectangle2D.Double(0, 0, 46, 46, 14, 14));
-                    Icons.paint(g2, glyph, 11, 11, 24, tone);
+                    Icons.paint(g2, glyph, 0, (getHeight() - 24) / 2.0, 24, tone);
                     g2.dispose();
                 }
             };
             JLabel t = new JLabel(title);
-            t.setFont(Theme.display(20f));
+            t.setFont(Theme.display(18f));
             t.setForeground(Theme.TEXT);
-            JLabel d = new JLabel("<html><body style='width:330px'>" + desc + "</body></html>");
+            t.setPreferredSize(new Dimension(178, 24));
+            JLabel d = new JLabel(desc);
             d.setFont(Theme.ui(13.5f));
             d.setForeground(Theme.TEXT_MUTED);
-            JLabel m = new JLabel(meta + "   →");
-            m.setFont(Theme.uiBold(12.5f));
-            m.setForeground(tone);
+            d.setMinimumSize(new Dimension(0, 20));
 
-            JPanel head = new JPanel(new BorderLayout(14, 0));
-            head.setOpaque(false);
-            head.add(badge, BorderLayout.WEST);
-            head.add(t, BorderLayout.CENTER);
+            JPanel text = new JPanel(new BorderLayout(12, 0));
+            text.setOpaque(false);
+            text.add(t, BorderLayout.WEST);
+            text.add(d, BorderLayout.CENTER);
+            add(icon, BorderLayout.WEST);
+            add(text, BorderLayout.CENTER);
 
-            add(head, BorderLayout.NORTH);
-            add(d, BorderLayout.CENTER);
-            add(m, BorderLayout.SOUTH);
-
-            MouseAdapter ma = new MouseAdapter() {
+            addMouseListener(new MouseAdapter() {
                 @Override public void mouseEntered(MouseEvent e) { hover.animateTo(1); }
                 @Override public void mouseExited(MouseEvent e)  { hover.animateTo(0); }
                 @Override public void mouseClicked(MouseEvent e) { navigate.accept(target); }
-            };
-            addMouseListener(ma);
+            });
         }
 
         @Override
         protected void paintComponent(Graphics g) {
             Graphics2D g2 = Theme.smooth(g.create());
             float h = hover.value();
-            RoundRectangle2D r = new RoundRectangle2D.Double(0.5, 0.5, getWidth() - 1, getHeight() - 1, 20, 20);
-            g2.setColor(Theme.mix(Theme.SURFACE, Theme.SURFACE_HI, h));
-            g2.fill(r);
-            g2.setPaint(new GradientPaint(0, 0, Theme.alpha(tone, (int) (22 + 30 * h)), 0, getHeight() * 0.7f, Theme.alpha(tone, 0)));
-            g2.fill(r);
-            g2.setColor(Theme.mix(Theme.BORDER, Theme.alpha(tone, 170), h));
-            g2.setStroke(new BasicStroke(1.2f));
-            g2.draw(r);
+            int w = getWidth(), ht = getHeight();
+            if (h > 0) {
+                g2.setColor(Theme.alpha(Theme.SURFACE_HI, Math.round(255 * h)));
+                g2.fill(new RoundRectangle2D.Double(0, 2, w, ht - 4, 12, 12));
+            }
+            // keyboard hint: Ctrl + N
+            g2.setFont(Theme.mono(11.5f));
+            FontMetrics fm = g2.getFontMetrics();
+            String k = "Ctrl " + key;
+            int kw = fm.stringWidth(k) + 14, kx = w - 46 - kw, ky = (ht - 22) / 2;
+            g2.setColor(Theme.SURFACE_HI2);
+            g2.draw(new RoundRectangle2D.Double(kx + 0.5, ky + 0.5, kw - 1, 21, 6, 6));
+            g2.setColor(Theme.TEXT_FAINT);
+            g2.drawString(k, kx + 7, ky + (22 - fm.getHeight()) / 2 + fm.getAscent());
+            // chevron, nudged right on hover
+            double cx = w - 26 + 4 * h, cy = ht / 2.0;
+            g2.setStroke(new BasicStroke(2f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+            g2.setColor(Theme.mix(Theme.TEXT_FAINT, tone, h));
+            Path2D chev = new Path2D.Double();
+            chev.moveTo(cx - 3, cy - 6);
+            chev.lineTo(cx + 3, cy);
+            chev.lineTo(cx - 3, cy + 6);
+            g2.draw(chev);
             g2.dispose();
         }
     }

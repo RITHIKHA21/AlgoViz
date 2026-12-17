@@ -55,8 +55,6 @@ public class IconButton extends JButton {
 
         Color fg;
         if (hero) {
-            g2.setColor(Theme.alpha(Theme.ACCENT, Math.round(30 + 50 * h)));        // halo
-            g2.fill(new Ellipse2D.Double(x - 3, y - 3, d + 6, d + 6));
             g2.setColor(Theme.mix(Theme.ACCENT, Theme.mix(Theme.ACCENT, Color.WHITE, 0.25f), h));
             g2.fill(circle);
             fg = Theme.BG;

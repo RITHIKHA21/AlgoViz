@@ -34,11 +34,11 @@ public class Card extends JPanel {
         super.paintComponent(g);
     }
 
-    /** Small uppercase heading used at the top of cards ("PSEUDOCODE", "STATS"). */
+    /** Heading at the top of a card ("Pseudocode", "Keyboard"): sentence case, plain text colour. */
     public static JLabel eyebrow(String text) {
-        JLabel l = new JLabel(text.toUpperCase());
-        l.setFont(Theme.uiBold(11f));
-        l.setForeground(Theme.TEXT_MUTED);
+        JLabel l = new JLabel(text);
+        l.setFont(Theme.uiBold(13f));
+        l.setForeground(Theme.TEXT);
         return l;
     }
 }

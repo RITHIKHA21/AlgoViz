@@ -12,20 +12,22 @@ public class PageHeader extends JPanel {
     public PageHeader(String title, String subtitle) {
         super(new BorderLayout());
         setOpaque(false);
-        setBorder(BorderFactory.createEmptyBorder(26, 32, 14, 32));
+        setBorder(BorderFactory.createEmptyBorder(20, 32, 14, 32));
 
         JLabel t = new JLabel(title);
-        t.setFont(Theme.display(28f));
+        t.setFont(Theme.display(24f));
         t.setForeground(Theme.TEXT);
         JLabel s = new JLabel(subtitle);
-        s.setFont(Theme.ui(14f));
+        s.setFont(Theme.ui(13.5f));
         s.setForeground(Theme.TEXT_MUTED);
 
-        JPanel text = new JPanel();
+        // title and subtitle share one line, so the workspace below gets the height
+        JPanel text = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0)) {
+            @Override public int getBaseline(int w, int h) { return t.getBaseline(t.getWidth(), t.getHeight()); }
+        };
         text.setOpaque(false);
-        text.setLayout(new BoxLayout(text, BoxLayout.Y_AXIS));
+        s.setBorder(BorderFactory.createEmptyBorder(9, 16, 0, 0));
         text.add(t);
-        text.add(Box.createVerticalStrut(4));
         text.add(s);
 
         actions.setOpaque(false);

@@ -212,10 +212,6 @@ public class GridPanel extends JComponent implements StepView {
                         default -> Theme.ACCENT;
                     };
                     double ss = s * (st == FRONTIER ? 0.62 : 1.0) * Math.max(0.2, Math.min(1.15, pop)), d = (s - ss) / 2;
-                    if (st == PATH) {                                   // glow under the path
-                        g2.setColor(Theme.alpha(Theme.ACCENT, 50));
-                        g2.fill(new RoundRectangle2D.Double(x - 2, y - 2, s + 4, s + 4, rad + 2, rad + 2));
-                    }
                     g2.setColor(fill);
                     g2.fill(new RoundRectangle2D.Double(x + d, y + d, ss, ss, rad, rad));
                     if (st == VISITED && cs > 12) {

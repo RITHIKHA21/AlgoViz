@@ -208,9 +208,7 @@ public class SortPanel extends JComponent implements StepView {
             Shape bar = topRounded(x, y, barW, bh, radius);
 
             Color hl = highlightFor(i);
-            if (hl != null) {                              // glow behind active bars
-                g2.setColor(Theme.alpha(hl, 45));
-                g2.fill(topRounded(x - 3, y - 3, barW + 6, bh + 3, radius + 3));
+            if (hl != null) {                              // active bars: the colour alone carries the state
                 g2.setPaint(new GradientPaint(0, (float) y, Theme.mix(hl, Color.WHITE, 0.15f), 0, baseY, Theme.mix(hl, Theme.BG, 0.35f)));
             } else if (sorted[i]) {
                 g2.setPaint(new GradientPaint(0, (float) y, Theme.ACCENT, 0, baseY, Theme.ACCENT_DIM));

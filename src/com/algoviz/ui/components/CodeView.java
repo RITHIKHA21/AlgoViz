@@ -7,7 +7,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.geom.RoundRectangle2D;
 
-/** Pseudocode listing with line numbers; the active line gets a teal bar that glides between lines. */
+/** Pseudocode listing with line numbers; the active line gets a tinted row that glides between lines. */
 public class CodeView extends JComponent {
     private static final int LINE_H = 24;
     private String[] lines = new String[0];
@@ -48,16 +48,16 @@ public class CodeView extends JComponent {
         Graphics2D g2 = Theme.smooth(g.create());
         if (active >= 0 && active < lines.length) {
             double y = fromY + (active * LINE_H - fromY) * glide.value();
-            g2.setColor(Theme.alpha(Theme.ACCENT, 34));
+            g2.setColor(Theme.alpha(Theme.ACCENT, 30));
             g2.fill(new RoundRectangle2D.Double(0, y, getWidth(), LINE_H, 8, 8));
-            g2.setColor(Theme.ACCENT);
-            g2.fill(new RoundRectangle2D.Double(0, y + 4, 3, LINE_H - 8, 3, 3));
+            g2.setColor(Theme.alpha(Theme.ACCENT, 70));
+            g2.draw(new RoundRectangle2D.Double(0.5, y + 0.5, getWidth() - 1, LINE_H - 1, 8, 8));
         }
         g2.setFont(getFont());
         FontMetrics fm = g2.getFontMetrics();
         for (int i = 0; i < lines.length; i++) {
             int baseline = i * LINE_H + (LINE_H - fm.getHeight()) / 2 + fm.getAscent();
-            g2.setColor(Theme.TEXT_FAINT);
+            g2.setColor(i == active ? Theme.ACCENT : Theme.TEXT_FAINT);
             g2.drawString(String.format("%2d", i + 1), 10, baseline);
             g2.setColor(i == active ? Theme.TEXT : Theme.TEXT_MUTED);
             g2.drawString(lines[i], 38, baseline);

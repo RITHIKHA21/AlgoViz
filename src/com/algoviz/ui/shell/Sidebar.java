@@ -139,10 +139,11 @@ public class Sidebar extends JPanel {
                 g2.setColor(Theme.alpha(Theme.SURFACE_HI2, Math.round(255 * bg)));
                 g2.fill(new RoundRectangle2D.Double(0, 0, w, ht, Theme.RADIUS, Theme.RADIUS));
             }
-            if (a > 0) {    // accent indicator grows from the centre
-                double barH = (ht - 18) * a;
-                g2.setColor(Theme.ACCENT);
-                g2.fill(new RoundRectangle2D.Double(0, (ht - barH) / 2, 3.5, barH, 3, 3));
+            if (a > 0) {    // the current page gets a faint accent tint and outline over the whole pill
+                g2.setColor(Theme.alpha(Theme.ACCENT, Math.round(22 * a)));
+                g2.fill(new RoundRectangle2D.Double(0, 0, w, ht, Theme.RADIUS, Theme.RADIUS));
+                g2.setColor(Theme.alpha(Theme.ACCENT, Math.round(60 * a)));
+                g2.draw(new RoundRectangle2D.Double(0.5, 0.5, w - 1, ht - 1, Theme.RADIUS, Theme.RADIUS));
             }
 
             Color fg = Theme.mix(Theme.mix(Theme.TEXT_MUTED, Theme.TEXT, h), Theme.TEXT, a);
