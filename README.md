@@ -58,4 +58,4 @@ step-back possible, and lets every algorithm plug into the same playback control
 
 ## Roadmap
 
-See [PLAN.md](PLAN.md).
+See [BUILD_PLAN.md](BUILD_PLAN.md): full feature list, architecture, design system and phased roadmap.
