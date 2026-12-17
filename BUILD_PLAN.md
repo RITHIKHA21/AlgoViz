@@ -166,12 +166,12 @@ src/com/algoviz/
 - [x] 3.6 Cell-pop animation, path tracing, stats card
 
 ### Phase 4: Data structures
-- [ ] 4.1 `DsStep` events + `DsPanel` tree/box renderer with animated node movement
-- [ ] 4.2 BST: insert, search, delete, traversals
-- [ ] 4.3 Min-heap: tree + array view
-- [ ] 4.4 Linked list
-- [ ] 4.5 Stack and queue
-- [ ] 4.6 AVL rotations (stretch)
+- [x] 4.1 `DsStep` events + `DsPanel` tree/box renderer with animated node movement
+- [x] 4.2 BST: insert, search, delete, traversals
+- [x] 4.3 Min-heap: tree + array view
+- [x] 4.4 Linked list
+- [x] 4.5 Stack and queue
+- [x] 4.6 AVL rotations (stretch)
 
 ### Phase 5: Race mode
 - [ ] 5.1 Side-by-side sorting race (2 or 4 lanes, same input, finish order)

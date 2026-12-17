@@ -1,5 +1,6 @@
 package com.algoviz.ui.shell;
 
+import com.algoviz.ui.views.DataStructuresView;
 import com.algoviz.ui.views.HomeView;
 import com.algoviz.ui.views.PathfindingView;
 import com.algoviz.ui.views.SortingView;
@@ -33,9 +34,7 @@ public class MainFrame extends JFrame {
         page("home", "Home", Glyph.HOME, "1", new HomeView(id -> sidebar.select(id)));
         page("sorting", "Sorting", Glyph.BARS, "2", new SortingView());
         page("path", "Pathfinding", Glyph.GRID, "3", new PathfindingView());
-        page("ds", "Data Structures", Glyph.TREE, "4",
-                comingSoon(Glyph.TREE, "Data Structures",
-                        "BSTs, heaps, linked lists, stacks and queues, animated as you insert and delete. Coming in Phase 4."));
+        page("ds", "Data Structures", Glyph.TREE, "4", new DataStructuresView());
         sidebar.addSection("Compare");
         page("race", "Race Mode", Glyph.RACE, "5",
                 comingSoon(Glyph.RACE, "Race Mode",

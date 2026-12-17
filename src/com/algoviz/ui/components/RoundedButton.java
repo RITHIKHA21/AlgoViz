@@ -46,6 +46,12 @@ public class RoundedButton extends JButton {
         });
     }
 
+    /** Tighter horizontal padding, for rows with many buttons. */
+    public RoundedButton compact() {
+        setBorder(BorderFactory.createEmptyBorder(8, glyph == null ? 13 : 11, 8, 13));
+        return this;
+    }
+
     @Override
     public Dimension getPreferredSize() {
         FontMetrics fm = getFontMetrics(getFont());

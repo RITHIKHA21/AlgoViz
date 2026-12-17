@@ -20,10 +20,12 @@ public class InfoPanel extends JPanel {
     private final CodeView code = new CodeView();
     private final JLabel codeTitle = Card.eyebrow("Pseudocode");
 
-    public InfoPanel(String[] statNames, Color[] statColors) {
+    public InfoPanel(String[] statNames, Color[] statColors) { this(statNames, statColors, WIDTH); }
+
+    public InfoPanel(String[] statNames, Color[] statColors, int width) {
         setOpaque(false);
         setLayout(new BorderLayout(0, 12));
-        setPreferredSize(new Dimension(WIDTH, 0));
+        setPreferredSize(new Dimension(width, 0));
 
         JPanel stats = new JPanel(new GridLayout(1, statNames.length, 10, 0));
         stats.setOpaque(false);
@@ -86,6 +88,8 @@ public class InfoPanel extends JPanel {
     public void setStat(int i, String v) { tiles[i].setValue(v); }
 
     public void setStat(int i, long v) { tiles[i].setValue(v); }
+
+    public void setStatLabel(int i, String label) { tiles[i].setLabel(label); }
 
     private static JComponent fact(AlgoInfo.Fact f) {
         JPanel p = new JPanel(new BorderLayout(0, 2));
