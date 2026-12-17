@@ -1,11 +1,11 @@
 package com.algoviz.ui.shell;
 
+import com.algoviz.ui.views.AboutView;
 import com.algoviz.ui.views.DataStructuresView;
 import com.algoviz.ui.views.HomeView;
 import com.algoviz.ui.views.RaceView;
 import com.algoviz.ui.views.PathfindingView;
 import com.algoviz.ui.views.SortingView;
-import com.algoviz.ui.components.EmptyState;
 import com.algoviz.ui.components.PageHeader;
 import com.algoviz.ui.theme.Icons;
 import com.algoviz.ui.theme.Icons.Glyph;
@@ -39,9 +39,7 @@ public class MainFrame extends JFrame {
         sidebar.addSection("Compare");
         page("race", "Race Mode", Glyph.RACE, "5", new RaceView());
         sidebar.addSection("Project");
-        page("about", "About", Glyph.INFO, "6",
-                comingSoon(Glyph.INFO, "About AlgoViz",
-                        "Architecture, design patterns and credits. Coming in Phase 6."));
+        page("about", "About", Glyph.INFO, "6", new AboutView());
 
         JPanel root = new JPanel(new BorderLayout());
         root.add(sidebar, BorderLayout.WEST);
@@ -68,13 +66,6 @@ public class MainFrame extends JFrame {
         p.setBackground(Theme.BG);
         p.add(new PageHeader(title, subtitle), BorderLayout.NORTH);
         p.add(body, BorderLayout.CENTER);
-        return p;
-    }
-
-    private static JComponent comingSoon(Glyph glyph, String title, String hint) {
-        JPanel p = new JPanel(new BorderLayout());
-        p.setBackground(Theme.BG);
-        p.add(new EmptyState(glyph, title, hint), BorderLayout.CENTER);
         return p;
     }
 

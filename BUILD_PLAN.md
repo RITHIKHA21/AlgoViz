@@ -178,7 +178,7 @@ src/com/algoviz/
 - [x] 5.2 Split-screen pathfinding comparison
 
 ### Phase 6: Polish, testing, release
-- [ ] 6.1 About page, app icon, splash screen
+- [x] 6.1 About page, app icon, splash screen
 - [ ] 6.2 JUnit 5 tests (sorts, pathfinding equivalence)
 - [ ] 6.3 `build.bat` → `AlgoViz.jar`, and `jpackage` → Windows installer
 - [ ] 6.4 README screenshots and GIF, UML diagram, GitHub Release v1.0

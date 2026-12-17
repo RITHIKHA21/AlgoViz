@@ -91,7 +91,7 @@ public class Sidebar extends JPanel {
     }
 
     private JComponent footer() {
-        JLabel l = new JLabel("v0.2  ·  Pure Java Swing");
+        JLabel l = new JLabel(com.algoviz.ui.views.AboutView.VERSION + "  ·  Pure Java Swing");
         l.setFont(Theme.ui(11f));
         l.setForeground(Theme.TEXT_FAINT);
         l.setBorder(BorderFactory.createEmptyBorder(12, 24, 18, 12));
