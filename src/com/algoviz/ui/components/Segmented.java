@@ -54,7 +54,7 @@ public class Segmented extends JComponent {
         FontMetrics fm = getFontMetrics(getFont());
         int widest = 0;
         for (String o : options) widest = Math.max(widest, fm.stringWidth(o));
-        return new Dimension(options.length * (widest + 30) + 8, 36);
+        return new Dimension(options.length * (widest + 24) + 8, 36);
     }
 
     @Override public Dimension getMaximumSize() { return getPreferredSize(); }

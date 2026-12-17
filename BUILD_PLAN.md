@@ -145,7 +145,7 @@ src/com/algoviz/
 - [x] 1.7 Move Sorting onto the new shell, and restyle `SortPanel` (gradient bars, rounded tops, glow on the active pair)
 
 ### Phase 2: Sorting, complete
-- [x] 2.1 Insertion Sort *(you write it)*
+- [x] 2.1 Insertion Sort
 - [x] 2.2 Selection Sort
 - [x] 2.3 Merge Sort (uses `SET`)
 - [x] 2.4 Quick Sort + `PIVOT` step type
@@ -158,12 +158,12 @@ src/com/algoviz/
 - [x] 2.11 Sound toggle (stretch)
 
 ### Phase 3: Pathfinding ⭐
-- [ ] 3.1 `Grid` model + `GridPanel` editor (walls, drag start/end, weights)
-- [ ] 3.2 `PathStep` + `PathfindingAlgorithm` strategy
-- [ ] 3.3 BFS, then DFS
-- [ ] 3.4 Dijkstra (weights), A\*, Greedy Best-First
-- [ ] 3.5 Maze generators (backtracking, recursive division)
-- [ ] 3.6 Cell-pop animation, path tracing, stats card
+- [x] 3.1 `Grid` model + `GridPanel` editor (walls, drag start/end, weights)
+- [x] 3.2 `PathStep` + `PathfindingAlgorithm` strategy
+- [x] 3.3 BFS, then DFS
+- [x] 3.4 Dijkstra (weights), A\*, Greedy Best-First
+- [x] 3.5 Maze generators (backtracking, recursive division)
+- [x] 3.6 Cell-pop animation, path tracing, stats card
 
 ### Phase 4: Data structures
 - [ ] 4.1 `DsStep` events + `DsPanel` tree/box renderer with animated node movement

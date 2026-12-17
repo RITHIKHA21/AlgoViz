@@ -1,6 +1,7 @@
 package com.algoviz.ui.shell;
 
 import com.algoviz.ui.views.HomeView;
+import com.algoviz.ui.views.PathfindingView;
 import com.algoviz.ui.views.SortingView;
 import com.algoviz.ui.components.EmptyState;
 import com.algoviz.ui.components.PageHeader;
@@ -31,9 +32,7 @@ public class MainFrame extends JFrame {
         sidebar.addSection("Explore");
         page("home", "Home", Glyph.HOME, "1", new HomeView(id -> sidebar.select(id)));
         page("sorting", "Sorting", Glyph.BARS, "2", new SortingView());
-        page("path", "Pathfinding", Glyph.GRID, "3",
-                comingSoon(Glyph.GRID, "Pathfinding",
-                        "Draw walls, drag the start and goal, and watch BFS, Dijkstra and A* explore the grid. Coming in Phase 3."));
+        page("path", "Pathfinding", Glyph.GRID, "3", new PathfindingView());
         page("ds", "Data Structures", Glyph.TREE, "4",
                 comingSoon(Glyph.TREE, "Data Structures",
                         "BSTs, heaps, linked lists, stacks and queues, animated as you insert and delete. Coming in Phase 4."));
@@ -53,9 +52,12 @@ public class MainFrame extends JFrame {
         installNavShortcuts();
 
         sidebar.select("home");
-        setMinimumSize(new Dimension(1100, 700));
-        setSize(1320, 820);
+        // Fit the screen: Windows display scaling (e.g. 150%) can leave as little as ~1280 x 720 logical pixels.
+        Rectangle usable = GraphicsEnvironment.getLocalGraphicsEnvironment().getMaximumWindowBounds();
+        setMinimumSize(new Dimension(Math.min(1000, usable.width), Math.min(640, usable.height)));
+        setSize(Math.min(1400, usable.width), Math.min(880, usable.height));
         setLocationRelativeTo(null);
+        if (usable.width < 1440 || usable.height < 860) setExtendedState(MAXIMIZED_BOTH);
     }
 
     private void page(String id, String label, Glyph glyph, String key, JComponent view) {
