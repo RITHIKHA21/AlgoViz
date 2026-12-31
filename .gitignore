@@ -1,5 +1,6 @@
 # build output
 out/
+out-web/
 bin/
 *.class
 sources.txt

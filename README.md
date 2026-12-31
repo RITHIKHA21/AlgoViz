@@ -6,6 +6,8 @@ pseudocode highlighting and complexity facts.
 
 > Java mini project · **Pure Java 21 + Swing / Java2D** · **0 external libraries** · ~6,700 lines · 29 JUnit tests
 
+**[▶ Try it in your browser](https://algoviz-opal.vercel.app)** (the first load can take about a minute)
+
 ![Sorting](docs/sorting.png)
 
 ## Features
@@ -47,6 +49,20 @@ Add `--no-splash` to skip the launch screen.
 | `R` | reset to step 0 |
 | `N` | new array (Sorting) |
 | `Ctrl+1` … `Ctrl+6` | switch page |
+
+## Web version
+
+The [live demo](https://algoviz-opal.vercel.app) runs the same Swing app in the browser with [CheerpJ](https://cheerpj.com)
+(free for personal and educational use) and is hosted on Vercel. It plays back more slowly than the desktop app, and draws
+shapes without anti-aliasing to keep it usable.
+
+After changing the code, rebuild `web/AlgoViz.jar` for Java 17 and redeploy:
+
+```
+javac -encoding UTF-8 --release 17 -d out-web @sources.txt    # sources.txt is created by build.bat
+jar --create --file web/AlgoViz.jar --main-class com.algoviz.App -C out-web .
+cd web && vercel deploy --prod
+```
 
 ## How it works: record → replay → render
 
