@@ -68,11 +68,16 @@ public final class Theme {
                 Math.round(a.getAlpha() + (b.getAlpha() - a.getAlpha()) * t));
     }
 
+    // Set by the web page: in CheerpJ, anti-aliased rounded shapes paint 15-30x slower.
+    private static final boolean WEB = Boolean.getBoolean("algoviz.web");
+
     /** Turn on antialiasing for shapes and text. Call at the top of every paintComponent. */
     public static Graphics2D smooth(Graphics g) {
         Graphics2D g2 = (Graphics2D) g;
-        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-        g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_LCD_HRGB);
+        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                WEB ? RenderingHints.VALUE_ANTIALIAS_OFF : RenderingHints.VALUE_ANTIALIAS_ON);
+        g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, WEB ? RenderingHints.VALUE_TEXT_ANTIALIAS_ON
+                        : RenderingHints.VALUE_TEXT_ANTIALIAS_LCD_HRGB);
         g2.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_PURE);
         g2.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
         return g2;

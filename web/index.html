@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AlgoViz: Algorithm Lab</title>
+  <meta name="description" content="Watch sorting, pathfinding and data structure algorithms step by step.">
+  <link rel="icon" href="data:,">
+  <script src="https://cjrtnc.leaningtech.com/5.1/loader.js"></script>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0f1117; color: #c9ced8; font: 14px system-ui, sans-serif; }
+    /* The Swing layout needs a desktop-sized canvas; smaller windows scroll. */
+    #app { width: 100%; height: calc(100% - 28px); min-width: 1100px; min-height: 700px; }
+    footer { height: 28px; line-height: 28px; padding: 0 12px; white-space: nowrap; }
+    a { color: #8ab4f8; }
+    #status { position: fixed; top: 40%; width: 100%; text-align: center; }
+  </style>
+</head>
+<body>
+  <p id="status" role="status">Loading AlgoViz… the first visit can take a minute.</p>
+  <div id="app"></div>
+  <footer>Built with <a href="https://cheerpj.com">CheerpJ</a> ·
+    <a href="https://github.com/RITHIKHA21/AlgoViz">Source and desktop download</a></footer>
+  <script type="module">
+    const status = document.getElementById("status");
+    try {
+      await cheerpjInit({ version: 17, javaProperties: ["algoviz.web=true"] });
+      cheerpjCreateDisplay(-1, -1, document.getElementById("app"));
+      const exit = cheerpjRunJar("/app/AlgoViz.jar", "--no-splash");
+      // The window paints over this once it opens.
+      status.style.zIndex = -1;
+      const code = await exit;
+      if (code !== 0) throw new Error("Java exited with code " + code);
+    } catch (e) {
+      status.style.zIndex = 1;
+      status.textContent = "AlgoViz could not start in this browser. Use the desktop download below.";
+      console.error(e);
+    }
+  </script>
+</body>
+</html>
